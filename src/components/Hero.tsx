@@ -32,7 +32,7 @@ export function Hero() {
             variants={item}
             className="text-[#0a0f1c]/40 dark:text-[#f8f8f6]/40 text-xs font-[family-name:var(--font-geist-mono)] tracking-[0.2em] uppercase mb-8"
           >
-            Available for opportunities
+            Hi, I am
           </motion.p>
 
           <motion.h1
