@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 import { Sun, Moon } from 'lucide-react';
@@ -10,6 +12,7 @@ import { useTheme } from '@/context/ThemeContext';
 export function Header() {
   const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -29,22 +32,32 @@ export function Header() {
       transition={{ duration: 0.5, ease: EASE }}
     >
       <div className="max-w-6xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between">
-        <span className="text-[#0a0f1c] dark:text-[#f8f8f6] font-bold text-lg tracking-tight select-none">
+        <Link
+          href="/"
+          className="text-[#0a0f1c] dark:text-[#f8f8f6] font-bold text-lg tracking-tight select-none"
+        >
           PP
-        </span>
+        </Link>
 
         <nav className="hidden sm:flex items-center gap-6 text-sm text-[#0a0f1c]/50 dark:text-[#f8f8f6]/50">
-          {['Projects', 'Experience', 'Contact'].map(item => (
-            <button
-              key={item}
-              onClick={() =>
-                document.getElementById(item.toLowerCase())?.scrollIntoView({ behavior: 'smooth' })
-              }
-              className="hover:text-[#0a0f1c] dark:hover:text-[#f8f8f6] transition-colors duration-200"
-            >
-              {item}
-            </button>
-          ))}
+          {['Projects', 'Experience', 'Contact'].map(item => {
+            const id = item.toLowerCase();
+            return (
+              <Link
+                key={item}
+                href={`/#${id}`}
+                onClick={e => {
+                  if (pathname === '/') {
+                    e.preventDefault();
+                    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+                className="hover:text-[#0a0f1c] dark:hover:text-[#f8f8f6] transition-colors duration-200"
+              >
+                {item}
+              </Link>
+            );
+          })}
         </nav>
 
         <button

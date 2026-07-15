@@ -1,7 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 
 interface Project {
   title: string;
@@ -17,7 +18,7 @@ const projects: Project[] = [
     description:
       '6 specialized agents operating in parallel to deliver comprehensive financial analysis in under 10 seconds, achieving 90% cost reduction over traditional LLM approaches.',
     tech: ['LangGraph', 'FastAPI', 'Next.js', 'Groq LLaMA 3.3'],
-    github: 'https://github.com/prithivprakash',
+    github: 'https://github.com/prithivprakash/financial-intel-system',
     stats: [
       { label: 'Agents', value: '6' },
       { label: 'Processing time', value: '~10s' },
@@ -43,7 +44,7 @@ const projects: Project[] = [
     description:
       'Automated risk clause detection reducing document review time by 60%. Transformer-based NLP pipeline for legal document classification and risk assessment.',
     tech: ['HuggingFace Transformers', 'NLP', 'Python'],
-    github: 'https://github.com/prithivprakash',
+    github: 'https://github.com/prithivprakash/legalAI',
   },
 ];
 
@@ -187,6 +188,22 @@ export function Projects() {
               {projects[3].tech.map(t => <TechTag key={t} label={t} />)}
             </div>
           </motion.div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease: EASE, delay: 0.15 }}
+          className="mt-8 flex justify-center"
+        >
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm text-[#0a0f1c]/60 dark:text-[#f8f8f6]/60 border border-[#0a0f1c]/10 dark:border-[#f8f8f6]/10 hover:text-[#0a0f1c] dark:hover:text-[#f8f8f6] hover:border-[#0a0f1c]/18 dark:hover:border-[#f8f8f6]/18 transition-all duration-200"
+          >
+            See more projects
+            <ArrowRight size={15} />
+          </Link>
         </motion.div>
       </div>
     </section>
